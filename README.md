@@ -15,21 +15,21 @@ Unlike collaborative filtering (which relies on "users who liked X also liked Y"
 
 Features
 
-Instant top-5 recommendations for any movie in the dataset
-Recommendations based on genre, plot keywords, cast, and director similarity — not just genre matching
-Live poster fetching via the TMDB API for a polished, visual UI
-Precomputed similarity matrix for near-instant lookup at runtime
-Simple, interactive Streamlit web interface — no frontend code required
-Cached/pickled model artifacts for fast app startup
+• Instant top-5 recommendations for any movie in the dataset
+• Recommendations based on genre, plot keywords, cast, and director similarity — not just genre matching
+• Live poster fetching via the TMDB API for a polished, visual UI
+• Precomputed similarity matrix for near-instant lookup at runtime
+• Simple, interactive Streamlit web interface — no frontend code required
+• Cached/pickled model artifacts for fast app startup
 
 Tech Stack
 
-Language: Python
-Data Processing: Pandas, NumPy
-ML / NLP: Scikit-learn (CountVectorizer, cosine_similarity)
-Web App / Deployment: Streamlit
-External Data: TMDB (The Movie Database) API
-Data Storage: Pickled .pkl model artifacts
+• Language: Python
+• Data Processing: Pandas, NumPy
+• ML / NLP: Scikit-learn (CountVectorizer, cosine_similarity)
+• Web App / Deployment: Streamlit
+• External Data: TMDB (The Movie Database) API
+• Data Storage: Pickled .pkl model artifacts
 
 How It Works
 
@@ -39,21 +39,21 @@ Raw TMDB Dataset (movies + credits) → Merge datasets on movie ID → Select re
 
 Why these specific choices:
 
-Bag-of-Words over TF-IDF: simpler and sufficiently distinctive for a metadata-based vocabulary, since genres, cast, and keywords are already fairly unique per movie.
-Cosine similarity over Euclidean distance: normalizes for differing tag-vector lengths and measures similarity in direction, not magnitude.
-Precomputed similarity matrix: avoids recomputing similarity per request, turning each recommendation lookup into a fast sort-and-slice operation.
-Streamlit over Flask/Django: enables a working interactive UI directly from the Python ML pipeline, with no separate frontend code needed.
+• Bag-of-Words over TF-IDF: simpler and sufficiently distinctive for a metadata-based vocabulary, since genres, cast, and keywords are already fairly unique per movie.
+• Cosine similarity over Euclidean distance: normalizes for differing tag-vector lengths and measures similarity in direction, not magnitude.
+• Precomputed similarity matrix: avoids recomputing similarity per request, turning each recommendation lookup into a fast sort-and-slice operation.
+• Streamlit over Flask/Django: enables a working interactive UI directly from the Python ML pipeline, with no separate frontend code needed.
 
 Project Structure
 
 cinematch/
 
-data/ — tmdb_5000_movies.csv, tmdb_5000_credits.csv
-notebooks/model_building.ipynb — data cleaning, feature engineering, model building
-artifacts/movie_list.pkl — preprocessed movie metadata
-artifacts/similarity.pkl — precomputed cosine similarity matrix
-app.py — Streamlit application
-requirements.txt
+• data/ — tmdb_5000_movies.csv, tmdb_5000_credits.csv
+• notebooks/model_building.ipynb — data cleaning, feature engineering, model building
+• artifacts/movie_list.pkl — preprocessed movie metadata
+• artifacts/similarity.pkl — precomputed cosine similarity matrix
+• app.py — Streamlit application
+• requirements.txt
 
 Usage
 
@@ -67,11 +67,11 @@ Output: Batman Begins, The Dark Knight Rises, Batman, Sin City, V for Vendetta
 
 Limitations
 
-Cold-start problem: new movies with sparse metadata get weaker recommendations.
-No personalization: the same movie always yields the same recommendations for every user; it doesn't learn individual taste.
-No quality or popularity weighting: an obscure, low-rated movie can rank highly purely on tag overlap.
-Semantic blindness: Bag-of-Words matches exact words only, so synonyms like "funny" and "hilarious" aren't recognized as related.
-Scalability: the similarity matrix is O(n squared) in size, which becomes costly for very large datasets.
+• Cold-start problem: new movies with sparse metadata get weaker recommendations.
+• No personalization: the same movie always yields the same recommendations for every user; it doesn't learn individual taste.
+• No quality or popularity weighting: an obscure, low-rated movie can rank highly purely on tag overlap.
+• Semantic blindness: Bag-of-Words matches exact words only, so synonyms like "funny" and "hilarious" aren't recognized as related.
+• Scalability: the similarity matrix is O(n squared) in size, which becomes costly for very large datasets.
 
 Future Improvements
 
